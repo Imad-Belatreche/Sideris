@@ -516,6 +516,6 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
         ],
       ),
-    ).animate().fade(duration: 400.ms);
+    );
   }
 }

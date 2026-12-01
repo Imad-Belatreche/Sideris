@@ -253,7 +253,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-    ).animate().fade(duration: 400.ms);
+    );
   }
 
   Widget _buildCalanderView(
