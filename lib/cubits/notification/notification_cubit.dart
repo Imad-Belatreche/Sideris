@@ -81,8 +81,8 @@ class NotificationCubit extends Cubit<NotificationState> {
         );
         notification = notification.copyWith(
           isActive: false,
-          nextTriggersAt: Optional<List<DateTime>?>(null),
-          nextTriggerAt: Optional<DateTime?>(null),
+          nextTriggersAt: const Optional<List<DateTime>?>(null),
+          nextTriggerAt: const Optional<DateTime?>(null),
         );
       }
 
@@ -166,8 +166,8 @@ class NotificationCubit extends Cubit<NotificationState> {
         );
         notification = notification.copyWith(
           isActive: false,
-          nextTriggersAt: Optional<List<DateTime>?>(null),
-          nextTriggerAt: Optional<DateTime?>(null),
+          nextTriggersAt: const Optional<List<DateTime>?>(null),
+          nextTriggerAt: const Optional<DateTime?>(null),
           updatedAt: Optional(DateTime.now()),
         );
 

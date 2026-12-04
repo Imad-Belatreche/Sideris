@@ -266,8 +266,8 @@ class NotificationService {
         await _notificationsRepository.updateNotification(
           consumedRule.copyWith(
             isActive: false,
-            nextTriggersAt: Optional<List<DateTime>?>(null),
-            nextTriggerAt: Optional<DateTime?>(null),
+            nextTriggersAt: const Optional<List<DateTime>?>(null),
+            nextTriggerAt: const Optional<DateTime?>(null),
             updatedAt: Optional(now),
           ),
         );
@@ -285,8 +285,8 @@ class NotificationService {
         await _notificationsRepository.updateNotification(
           consumedRule.copyWith(
             isActive: false,
-            nextTriggersAt: Optional<List<DateTime>?>(null),
-            nextTriggerAt: Optional<DateTime?>(null),
+            nextTriggersAt: const Optional<List<DateTime>?>(null),
+            nextTriggerAt: const Optional<DateTime?>(null),
             updatedAt: Optional(now),
           ),
         );

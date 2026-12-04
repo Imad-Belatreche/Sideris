@@ -49,7 +49,7 @@ class NotificationRadioCard<T> extends StatelessWidget {
                         : context.appColors.textMuted,
                     size: 20,
                   ),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
                 ],
                 Text(
                   label,

@@ -278,7 +278,7 @@ class RecurrenceCalculator {
             : _timeCropping(effectiveLastTriggeredAt);
 
         if (effectiveLastTriggeredAt != null) {
-          searchDate = searchDate.add(Duration(days: 1));
+          searchDate = searchDate.add(const Duration(days: 1));
         }
 
         while (true) {

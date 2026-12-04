@@ -38,9 +38,9 @@ void main() {
       );
 
       final consumed = schedule.copyWith(
-        status: Optional(ScheduleStatus.consumed),
+        status: const Optional(ScheduleStatus.consumed),
         consumedAt: Optional(DateTime(2026, 10, 24, 10)),
-        cancelledAt: Optional(null),
+        cancelledAt: const Optional(null),
       );
 
       expect(consumed.status, equals(ScheduleStatus.consumed));
@@ -51,7 +51,7 @@ void main() {
     test("pending schedule is not history", () {
       final pending = createSchedule();
       final consumed = pending.copyWith(
-        status: Optional(ScheduleStatus.consumed),
+        status: const Optional(ScheduleStatus.consumed),
         consumedAt: Optional(DateTime(2026, 10, 24, 10)),
       );
 

@@ -63,7 +63,7 @@ class NotificationOutlinedButton extends StatelessWidget {
         backgroundColor: backgroundColor,
         side: BorderSide(color: borderColor, width: selected ? 1.5 : 1.0),
         shape: isRounded
-            ? CircleBorder()
+            ? const CircleBorder()
             : RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
       ),
       child: Row(
@@ -90,7 +90,7 @@ class NotificationOutlinedButton extends StatelessWidget {
           else
             Flexible(child: labelWidget!),
 
-          if (tailingWidget != null) ...[Spacer(), tailingWidget!],
+          if (tailingWidget != null) ...[const Spacer(), tailingWidget!],
         ],
       ),
     );

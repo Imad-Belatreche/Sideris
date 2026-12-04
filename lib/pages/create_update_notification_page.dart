@@ -525,7 +525,7 @@ class _CreateUpdateNotificationPageState
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          physics: BouncingScrollPhysics(
+          physics: const BouncingScrollPhysics(
             decelerationRate: ScrollDecelerationRate.fast,
           ),
           child: Padding(
@@ -537,7 +537,7 @@ class _CreateUpdateNotificationPageState
                   context.l10n.fieldTitle,
                   style: context.appTheme.data.textTheme.headlineMedium,
                 ),
-                SizedBox(height: 5),
+                const SizedBox(height: 5),
                 TapRegion(
                   groupId: "create_update_page",
                   child: NotificationTextfield(
@@ -547,13 +547,13 @@ class _CreateUpdateNotificationPageState
                   ),
                 ),
 
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
 
                 Text(
                   context.l10n.notificationPageContentTitle,
                   style: context.appTheme.data.textTheme.headlineMedium,
                 ),
-                SizedBox(height: 5),
+                const SizedBox(height: 5),
                 TapRegion(
                   groupId: "create_update_page",
                   child: NotificationTextfield(
@@ -564,23 +564,23 @@ class _CreateUpdateNotificationPageState
                   ),
                 ),
 
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
 
                 Text(
                   context.l10n.notificationPageColorTag,
                   style: context.appTheme.data.textTheme.headlineMedium,
                 ),
-                SizedBox(height: 5),
+                const SizedBox(height: 5),
                 buildColorTagSelector(),
 
                 Text(
                   context.l10n.notificationPageRepetitionType,
                   style: context.appTheme.data.textTheme.headlineMedium,
                 ),
-                SizedBox(height: 5),
+                const SizedBox(height: 5),
                 buildRepetitionTypeSelector(),
 
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
 
                 AnimatedSwitcher(
                   duration: 200.ms,
@@ -589,16 +589,16 @@ class _CreateUpdateNotificationPageState
                       : buildRepetitive(key: "repetitive"),
                 ),
 
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
 
                 Text(
                   context.l10n.notificationPageOptions,
                   style: context.appTheme.data.textTheme.headlineMedium,
                 ),
-                SizedBox(height: 5),
+                const SizedBox(height: 5),
                 buildOptions(),
 
-                SizedBox(height: 30),
+                const SizedBox(height: 30),
 
                 Align(
                   alignment: Alignment.center,
@@ -675,7 +675,7 @@ class _CreateUpdateNotificationPageState
         children: [
           for (var value in ColorTag.values)
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 4, vertical: 15),
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 15),
               child: GestureDetector(
                 onTap: () {
                   setState(() {
@@ -779,7 +779,7 @@ class _CreateUpdateNotificationPageState
               }
               _startDate = DateTime.now();
               _recurrenceType = RecurrenceType.specific;
-              _fixedSpecificTimes = [TimeOfDay(hour: 9, minute: 0)];
+              _fixedSpecificTimes = [const TimeOfDay(hour: 9, minute: 0)];
 
               _durationOption = DurationOption.forever;
             });
@@ -852,7 +852,7 @@ class _CreateUpdateNotificationPageState
             }
           },
         ),
-        SizedBox(height: 10),
+        const SizedBox(height: 10),
         NotificationOutlinedButton(
           label:
               (_startDate != null &&
@@ -959,7 +959,7 @@ class _CreateUpdateNotificationPageState
             ],
           ),
         ),
-        SizedBox(height: 5),
+        const SizedBox(height: 5),
 
         NotificationCard(
           child: Column(
@@ -979,7 +979,7 @@ class _CreateUpdateNotificationPageState
                   ),
                 ],
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -1079,7 +1079,7 @@ class _CreateUpdateNotificationPageState
           ),
         ),
 
-        SizedBox(height: 5),
+        const SizedBox(height: 5),
 
         AnimatedSwitcher(
           duration: 250.ms,
@@ -1101,9 +1101,9 @@ class _CreateUpdateNotificationPageState
               (_scheduleUnit == ScheduleUnit.daily &&
                   (_dailyOption == DailyOption.weekdays ||
                       _dailyOption == DailyOption.weekends))
-              ? SizedBox(height: 0, key: ValueKey<String>("empty"))
+              ? const SizedBox(height: 0, key: ValueKey<String>("empty"))
               : NotificationCard(
-                  key: ValueKey<String>("repeatEvery"),
+                  key: const ValueKey<String>("repeatEvery"),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -1151,7 +1151,7 @@ class _CreateUpdateNotificationPageState
                   ),
                 ),
         ),
-        SizedBox(height: 5),
+        const SizedBox(height: 5),
         AnimatedSwitcher(
           duration: 350.ms,
           reverseDuration: 350.ms,
@@ -1188,21 +1188,21 @@ class _CreateUpdateNotificationPageState
           },
         ),
 
-        SizedBox(height: 16),
+        const SizedBox(height: 16),
         Text(
           context.l10n.notificationPageDailyTiming,
           style: context.appTheme.data.textTheme.headlineMedium,
         ),
-        SizedBox(height: 5),
+        const SizedBox(height: 5),
 
         buildDailyTiming(),
 
-        SizedBox(height: 16),
+        const SizedBox(height: 16),
         Text(
           context.l10n.notificationPageDuration,
           style: context.appTheme.data.textTheme.headlineMedium,
         ),
-        SizedBox(height: 5),
+        const SizedBox(height: 5),
 
         buildDurationOptions(),
       ],
@@ -1278,7 +1278,7 @@ class _CreateUpdateNotificationPageState
               isSelected: selectedDaysOfWeek.contains(day.index),
               centerText: true,
               isRounded: true,
-              minimumSize: Size(70, 70),
+              minimumSize: const Size(70, 70),
               icon: null,
               onPressed: () {
                 setState(() {
@@ -1360,7 +1360,7 @@ class _CreateUpdateNotificationPageState
               ),
             ],
           ),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           Wrap(
             children: [
               for (var day = 1; day <= 31; day++)
@@ -1393,7 +1393,7 @@ class _CreateUpdateNotificationPageState
                 ),
             ],
           ),
-          SizedBox(height: 5),
+          const SizedBox(height: 5),
           Text(
             context.l10n.notificationPageMonthlyDaysNotice,
             style: context.appTheme.data.textTheme.bodySmall?.copyWith(
@@ -1431,7 +1431,7 @@ class _CreateUpdateNotificationPageState
               context.l10n.notificationPageMonths,
               style: context.appTheme.data.textTheme.labelLarge,
             ),
-            SizedBox(height: 5),
+            const SizedBox(height: 5),
             Wrap(
               spacing: 8,
               children: [
@@ -1468,7 +1468,7 @@ class _CreateUpdateNotificationPageState
                   ),
               ],
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             AnimatedSwitcher(
               duration: 350.ms,
               reverseDuration: 350.ms,
@@ -1558,7 +1558,7 @@ class _CreateUpdateNotificationPageState
                             ),
                           ],
                         ),
-                        SizedBox(height: 16),
+                        const SizedBox(height: 16),
                         Align(
                           alignment: Alignment.center,
                           child: Wrap(
@@ -1748,8 +1748,8 @@ class _CreateUpdateNotificationPageState
             onTap: () {
               setState(() {
                 _recurrenceType = RecurrenceType.random;
-                _randomWindowStart = TimeOfDay(hour: 8, minute: 0);
-                _randomWindowEnd = TimeOfDay(hour: 17, minute: 0);
+                _randomWindowStart = const TimeOfDay(hour: 8, minute: 0);
+                _randomWindowEnd = const TimeOfDay(hour: 17, minute: 0);
               });
             },
             child: Column(
@@ -1806,8 +1806,8 @@ class _CreateUpdateNotificationPageState
               setState(() {
                 _recurrenceType = RecurrenceType.interval;
                 _intervalUnit = IntervalUnit.hour;
-                _intervalWindowStart = TimeOfDay(hour: 8, minute: 0);
-                _intervalWindowEnd = TimeOfDay(hour: 17, minute: 0);
+                _intervalWindowStart = const TimeOfDay(hour: 8, minute: 0);
+                _intervalWindowEnd = const TimeOfDay(hour: 17, minute: 0);
               });
             },
             child: Column(
@@ -1894,7 +1894,7 @@ class _CreateUpdateNotificationPageState
         opacity: animation,
         child: Column(
           children: [
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             NotificationOutlinedButton(
               label: time.format(context),
               isExpanded: true,
@@ -2162,13 +2162,13 @@ class _CreateUpdateNotificationPageState
         Expanded(
           child: NotificationOutlinedButton(
             label: "",
-            padding: EdgeInsetsGeometry.symmetric(vertical: 8, horizontal: 12),
+            padding: const EdgeInsetsGeometry.symmetric(vertical: 8, horizontal: 12),
             centerText: false,
             isExpanded: true,
             onPressed: () async {
               final pickedTime = await showTimePicker(
                 context: context,
-                initialTime: fromTime ?? TimeOfDay(hour: 8, minute: 0),
+                initialTime: fromTime ?? const TimeOfDay(hour: 8, minute: 0),
               );
               if (pickedTime != null) {
                 final currentEnd =
@@ -2206,13 +2206,13 @@ class _CreateUpdateNotificationPageState
         Expanded(
           child: NotificationOutlinedButton(
             label: "",
-            padding: EdgeInsetsGeometry.symmetric(vertical: 8, horizontal: 12),
+            padding: const EdgeInsetsGeometry.symmetric(vertical: 8, horizontal: 12),
             centerText: false,
             isExpanded: true,
             onPressed: () async {
               final pickedTime = await showTimePicker(
                 context: context,
-                initialTime: untilTime ?? TimeOfDay(hour: 17, minute: 0),
+                initialTime: untilTime ?? const TimeOfDay(hour: 17, minute: 0),
               );
               if (pickedTime != null) {
                 final currentStart =

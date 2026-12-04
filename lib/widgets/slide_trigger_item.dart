@@ -33,7 +33,7 @@ class _SlideTriggerItemState extends State<SlideTriggerItem> {
           child: Align(
             alignment: Alignment.centerRight,
             child: DecoratedBox(
-              decoration: BoxDecoration(color: Colors.transparent),
+              decoration: const BoxDecoration(color: Colors.transparent),
               child: Icon(
                 Icons.delete_forever,
                 color: context.appColors.danger,

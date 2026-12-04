@@ -38,7 +38,7 @@ class DndSwitch extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: 10),
+          const SizedBox(width: 10),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -52,7 +52,7 @@ class DndSwitch extends StatelessWidget {
               ),
             ],
           ),
-          Spacer(),
+          const Spacer(),
           Switch(value: value, onChanged: onChanged),
         ],
       ),

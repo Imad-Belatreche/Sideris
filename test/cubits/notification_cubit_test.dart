@@ -255,7 +255,7 @@ void main() {
         );
         final saved = input.copyWith(
           isActive: false,
-          nextTriggerAt: Optional<DateTime?>(null),
+          nextTriggerAt: const Optional<DateTime?>(null),
         )..id = 14;
 
         when(() => mockRepo.addNotification(any())).thenAnswer((_) async => 14);

@@ -107,7 +107,7 @@ class _MainPageState extends State<MainPage>
                                 child: SlideTransition(
                                   position:
                                       Tween(
-                                        begin: Offset(0, 0.2),
+                                        begin: const Offset(0, 0.2),
                                         end: Offset.zero,
                                       ).animate(
                                         CurvedAnimation(
@@ -139,7 +139,7 @@ class _MainPageState extends State<MainPage>
                     );
                   },
 
-                  child: Icon(Icons.add),
+                  child: const Icon(Icons.add),
                 )
                 .animate()
                 .fade(duration: 400.ms)
@@ -158,12 +158,12 @@ class _MainPageState extends State<MainPage>
           onTap: _onTabOpened,
           items: [
             BottomNavigationBarItem(
-              icon: Icon(Icons.home_outlined),
+              icon: const Icon(Icons.home_outlined),
               label: context.l10n.navHome,
             ),
 
             BottomNavigationBarItem(
-              icon: Icon(Icons.settings_outlined),
+              icon: const Icon(Icons.settings_outlined),
               label: context.l10n.navSettings,
             ),
           ],

@@ -343,7 +343,7 @@ class _InfoPill extends StatelessWidget {
         side: BorderSide(color: context.appColors.borderSubtle),
       ),
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      labelPadding: EdgeInsets.all(0),
+      labelPadding: const EdgeInsets.all(0),
       backgroundColor: context.appColors.surfaceFaint,
       label: Row(
         mainAxisSize: MainAxisSize.min,

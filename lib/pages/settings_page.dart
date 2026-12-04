@@ -146,7 +146,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
         onChanged(nextValue);
       },
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       tailingWidget: Icon(
         isRTL(context.read<LocaleCubit>().state.locale)
             ? Icons.keyboard_arrow_left
@@ -210,7 +210,7 @@ class _SettingsPageState extends State<SettingsPage> {
                           curve: Curves.easeIn,
                         ),
               ),
-              SliverToBoxAdapter(child: SizedBox(height: 6)),
+              const SliverToBoxAdapter(child: SizedBox(height: 6)),
 
               SliverToBoxAdapter(
                 child: BlocBuilder<SettingsCubit, SettingsState>(
@@ -237,7 +237,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       );
                     }
                     return Padding(
-                      padding: EdgeInsetsGeometry.all(10),
+                      padding: const EdgeInsetsGeometry.all(10),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -247,7 +247,7 @@ class _SettingsPageState extends State<SettingsPage> {
                             style:
                                 context.appTheme.data.textTheme.headlineMedium,
                           ),
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
 
                           SingleChildScrollView(
                             // physics: NeverScrollableScrollPhysics(),
@@ -283,14 +283,14 @@ class _SettingsPageState extends State<SettingsPage> {
                               ],
                             ),
                           ),
-                          SizedBox(height: 16),
+                          const SizedBox(height: 16),
 
                           Text(
                             context.l10n.settingsPageLanguage,
                             style:
                                 context.appTheme.data.textTheme.headlineMedium,
                           ),
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
 
                           Row(
                             spacing: 10,
@@ -309,7 +309,7 @@ class _SettingsPageState extends State<SettingsPage> {
                                 )
                                 .toList(),
                           ),
-                          SizedBox(height: 16),
+                          const SizedBox(height: 16),
 
                           Text(
                             context
@@ -318,7 +318,7 @@ class _SettingsPageState extends State<SettingsPage> {
                             style:
                                 context.appTheme.data.textTheme.headlineMedium,
                           ),
-                          SizedBox(height: 12),
+                          const SizedBox(height: 12),
 
                           TapRegion(
                             groupId: "settings_fields",
@@ -329,7 +329,7 @@ class _SettingsPageState extends State<SettingsPage> {
                               maxLines: 1,
                             ),
                           ),
-                          SizedBox(height: 12),
+                          const SizedBox(height: 12),
 
                           TapRegion(
                             groupId: "settings_fields",
@@ -342,7 +342,7 @@ class _SettingsPageState extends State<SettingsPage> {
                               maxLines: 3,
                             ),
                           ),
-                          SizedBox(height: 12),
+                          const SizedBox(height: 12),
 
                           //TODO: Maybe add more default settings, like the scheduleEvery, random count, interval count, default specific time....etc
                           _buildSettingsButtons(
@@ -357,7 +357,7 @@ class _SettingsPageState extends State<SettingsPage> {
                               });
                             },
                           ),
-                          SizedBox(height: 12),
+                          const SizedBox(height: 12),
 
                           _buildSettingsButtons(
                             icon: Icons.loop_outlined,
@@ -372,7 +372,7 @@ class _SettingsPageState extends State<SettingsPage> {
                             },
                           ),
 
-                          SizedBox(height: 12),
+                          const SizedBox(height: 12),
 
                           _buildSettingsButtons(
                             icon: Icons.access_time,
@@ -387,7 +387,7 @@ class _SettingsPageState extends State<SettingsPage> {
                             },
                           ),
 
-                          SizedBox(height: 12),
+                          const SizedBox(height: 12),
 
                           _buildSettingsButtons(
                             icon: Icons.access_time_filled_outlined,
@@ -401,7 +401,7 @@ class _SettingsPageState extends State<SettingsPage> {
                               });
                             },
                           ),
-                          SizedBox(height: 12),
+                          const SizedBox(height: 12),
 
                           DndSwitch(
                             value: bypassDND ?? false,
@@ -413,14 +413,14 @@ class _SettingsPageState extends State<SettingsPage> {
                             },
                           ),
 
-                          SizedBox(height: 12),
+                          const SizedBox(height: 12),
                         ],
                       ),
                     );
                   },
                 ),
               ),
-              SliverToBoxAdapter(child: SizedBox(height: _saveSlotHeight)),
+              const SliverToBoxAdapter(child: SizedBox(height: _saveSlotHeight)),
             ],
           ),
           Positioned(
