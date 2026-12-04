@@ -66,7 +66,7 @@ class _DaySkyBackgroundState extends State<DaySkyBackground>
     super.initState();
     final List<String> layer0 = _cloudAssets.sublist(0, 7);
     final List<String> layer1 = _cloudAssets.sublist(7, 13);
-    final List<String> layer2 = _cloudAssets.sublist(13, 16);
+    final List<String> layer2 = _cloudAssets.sublist(13, 17);
 
     for (var i = 0; i < layer0.length; i++) {
       final yFraction = _random.nextDouble();
@@ -145,30 +145,32 @@ class _DaySkyBackgroundState extends State<DaySkyBackground>
     final travel = width + cw;
     final y = cloud.yFraction * (height - cw);
 
+    final cachedCloud = RepaintBoundary(
+      child: cloud.layer < 1
+          ? SvgPicture.asset(
+              cloud.asset,
+              width: cw,
+              colorFilter: ColorFilter.mode(
+                Colors.white.withValues(alpha: cloud.opacity),
+                BlendMode.srcIn,
+              ),
+            )
+          : FadeTransition(
+              opacity: AlwaysStoppedAnimation(cloud.opacity),
+              child: SvgPicture.asset(cloud.asset, width: cw),
+            ),
+    );
+
     return AnimatedBuilder(
       animation: _animationController,
-      child: RepaintBoundary(
-        child: cloud.layer < 1
-            ? SvgPicture.asset(
-                cloud.asset,
-                width: cw,
-                colorFilter: ColorFilter.mode(
-                  Colors.white.withValues(alpha: cloud.opacity),
-                  BlendMode.srcIn,
-                ),
-              )
-            : Opacity(
-                opacity: cloud.opacity,
-                child: SvgPicture.asset(cloud.asset, width: cw),
-              ),
-      ),
+      child: cachedCloud,
       builder: (context, child) {
         final t =
             (_animationController.lastElapsedDuration ?? Duration.zero)
                 .inMicroseconds /
             1e6;
         final x = -cw + ((cloud.phase * travel + t * cloud.speed) % travel);
-        return Positioned(left: x, top: y, child: child!);
+        return Transform.translate(offset: Offset(x, y), child: child);
       },
     );
   }
@@ -177,7 +179,7 @@ class _DaySkyBackgroundState extends State<DaySkyBackground>
   Widget build(BuildContext context) {
     final colors = context.appColors;
 
-    return Container(
+    return DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -191,35 +193,21 @@ class _DaySkyBackgroundState extends State<DaySkyBackground>
       ),
       child: Stack(
         children: [
-          ShaderMask(
-            shaderCallback: (bounds) {
-              return LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.transparent,
-                  Colors.white,
-                  Colors.white,
-                  Colors.transparent,
-                ],
-                stops: [0.0, 0.1, 0.90, 1.0],
-              ).createShader(bounds);
-            },
-            blendMode: BlendMode.dstIn,
+          RepaintBoundary(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final wd = constraints.maxWidth;
+                final hg = constraints.maxHeight;
+                return Stack(
+                  clipBehavior: Clip.hardEdge,
+                  children: [
+                    for (final c in _clouds.take(10)) _buildCloud(c, wd, hg),
+                  ],
+                );
+              },
+            ),
           ),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final wd = constraints.maxWidth;
-              final hg = constraints.maxHeight;
-              return Stack(
-                clipBehavior: Clip.hardEdge,
-                children: [
-                  ..._clouds.sublist(0, 10).map((c) => _buildCloud(c, wd, hg)),
-                  widget.child,
-                ],
-              );
-            },
-          ),
+          widget.child,
         ],
       ),
     );
