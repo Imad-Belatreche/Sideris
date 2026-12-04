@@ -723,20 +723,22 @@ class _CreateUpdateNotificationPageState
                   _colorTag = null;
                 });
               },
-              child: Container(
+              child: SizedBox(
                 width: 35,
                 height: 35,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: context.appColors.borderStrong,
-                    width: 2,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: context.appColors.borderStrong,
+                      width: 2,
+                    ),
                   ),
-                ),
-                child: Icon(
-                  Icons.close_outlined,
-                  color: context.appColors.textDisabled,
-                  size: 15,
+                  child: Icon(
+                    Icons.close_outlined,
+                    color: context.appColors.textDisabled,
+                    size: 15,
+                  ),
                 ),
               ),
             ),

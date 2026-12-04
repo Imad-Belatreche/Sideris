@@ -32,13 +32,15 @@ class CalendarDay extends StatelessWidget {
   });
 
   Widget _dot(Color color) {
-    return Container(
+    return SizedBox(
       width: 6,
       height: 6,
-      decoration: BoxDecoration(
-        color: color,
-        shape: BoxShape.circle,
-        boxShadow: [BoxShadow(color: color, blurRadius: 7, spreadRadius: 2)],
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: color,
+          shape: BoxShape.circle,
+          boxShadow: [BoxShadow(color: color, blurRadius: 7, spreadRadius: 2)],
+        ),
       ),
     );
   }

@@ -154,14 +154,16 @@ class _SettingsPageState extends State<SettingsPage> {
         color: context.appColors.textPrimary,
         size: 20,
       ),
-      leadingWidget: Container(
-        padding: EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          shape: BoxShape.rectangle,
-          borderRadius: BorderRadius.circular(12),
-          color: context.appColors.accentSoft,
+      leadingWidget: Padding(
+        padding: const EdgeInsets.all(8),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            shape: BoxShape.rectangle,
+            borderRadius: BorderRadius.circular(12),
+            color: context.appColors.accentSoft,
+          ),
+          child: Icon(icon, color: context.appColors.accent, size: 25),
         ),
-        child: Icon(icon, color: context.appColors.accent, size: 25),
       ),
       labelWidget: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
