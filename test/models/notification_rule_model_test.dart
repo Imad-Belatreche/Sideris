@@ -58,8 +58,8 @@ void main() {
     test("convert fixed times to minutes", () {
       final rule = createRule();
       rule.fixedTimes = [
-        TimeOfDay(hour: 9, minute: 30),
-        TimeOfDay(hour: 17, minute: 45),
+        const TimeOfDay(hour: 9, minute: 30),
+        const TimeOfDay(hour: 17, minute: 45),
       ];
 
       expect(rule.fixedTimesMinutes, equals([570, 1065]));
@@ -71,8 +71,8 @@ void main() {
       expect(
         rule.fixedTimes,
         equals([
-          TimeOfDay(hour: 9, minute: 30),
-          TimeOfDay(hour: 17, minute: 45),
+          const TimeOfDay(hour: 9, minute: 30),
+          const TimeOfDay(hour: 17, minute: 45),
         ]),
       );
     });
@@ -106,16 +106,16 @@ void main() {
     test("midnight and end-of-day round-trip", () {
       final rule = createRule();
       rule.fixedTimes = [
-        TimeOfDay(hour: 0, minute: 0),
-        TimeOfDay(hour: 23, minute: 59),
+        const TimeOfDay(hour: 0, minute: 0),
+        const TimeOfDay(hour: 23, minute: 59),
       ];
 
       expect(rule.fixedTimesMinutes, equals([0, 1439]));
       expect(
         rule.fixedTimes,
         equals([
-          TimeOfDay(hour: 0, minute: 0),
-          TimeOfDay(hour: 23, minute: 59),
+          const TimeOfDay(hour: 0, minute: 0),
+          const TimeOfDay(hour: 23, minute: 59),
         ]),
       );
     });
@@ -127,14 +127,14 @@ void main() {
         ..intervalWindowStartMinutes = 570
         ..intervalWindowEndMinutes = 1065;
 
-      expect(rule.intervalWindowStart, equals(TimeOfDay(hour: 9, minute: 30)));
-      expect(rule.intervalWindowEnd, equals(TimeOfDay(hour: 17, minute: 45)));
+      expect(rule.intervalWindowStart, equals(const TimeOfDay(hour: 9, minute: 30)));
+      expect(rule.intervalWindowEnd, equals(const TimeOfDay(hour: 17, minute: 45)));
     });
 
     test("interval window TimeOfDay to minutes", () {
       final rule = createRule()
-        ..intervalWindowStart = TimeOfDay(hour: 9, minute: 30)
-        ..intervalWindowEnd = TimeOfDay(hour: 17, minute: 45);
+        ..intervalWindowStart = const TimeOfDay(hour: 9, minute: 30)
+        ..intervalWindowEnd = const TimeOfDay(hour: 17, minute: 45);
 
       expect(rule.intervalWindowStartMinutes, equals(570));
       expect(rule.intervalWindowEndMinutes, equals(1065));
@@ -149,9 +149,9 @@ void main() {
       expect(rule.intervalWindowEnd, isNull);
 
       rule
-        ..intervalWindowStart = TimeOfDay(hour: 8, minute: 0)
+        ..intervalWindowStart = const TimeOfDay(hour: 8, minute: 0)
         ..intervalWindowStart = null
-        ..intervalWindowEnd = TimeOfDay(hour: 8, minute: 0)
+        ..intervalWindowEnd = const TimeOfDay(hour: 8, minute: 0)
         ..intervalWindowEnd = null;
 
       expect(rule.intervalWindowStartMinutes, isNull);
@@ -163,14 +163,14 @@ void main() {
         ..randomWindowStartMinutes = 480
         ..randomWindowEndMinutes = 1200;
 
-      expect(rule.randomWindowStart, equals(TimeOfDay(hour: 8, minute: 0)));
-      expect(rule.randomWindowEnd, equals(TimeOfDay(hour: 20, minute: 0)));
+      expect(rule.randomWindowStart, equals(const TimeOfDay(hour: 8, minute: 0)));
+      expect(rule.randomWindowEnd, equals(const TimeOfDay(hour: 20, minute: 0)));
     });
 
     test("random window TimeOfDay to minutes", () {
       final rule = createRule()
-        ..randomWindowStart = TimeOfDay(hour: 8, minute: 0)
-        ..randomWindowEnd = TimeOfDay(hour: 20, minute: 0);
+        ..randomWindowStart = const TimeOfDay(hour: 8, minute: 0)
+        ..randomWindowEnd = const TimeOfDay(hour: 20, minute: 0);
 
       expect(rule.randomWindowStartMinutes, equals(480));
       expect(rule.randomWindowEndMinutes, equals(1200));
@@ -185,9 +185,9 @@ void main() {
       expect(rule.randomWindowEnd, isNull);
 
       rule
-        ..randomWindowStart = TimeOfDay(hour: 8, minute: 0)
+        ..randomWindowStart = const TimeOfDay(hour: 8, minute: 0)
         ..randomWindowStart = null
-        ..randomWindowEnd = TimeOfDay(hour: 8, minute: 0)
+        ..randomWindowEnd = const TimeOfDay(hour: 8, minute: 0)
         ..randomWindowEnd = null;
 
       expect(rule.randomWindowStartMinutes, isNull);
@@ -196,13 +196,13 @@ void main() {
 
     test("midnight window boundary", () {
       final rule = createRule()
-        ..intervalWindowStart = TimeOfDay(hour: 0, minute: 0)
-        ..intervalWindowEnd = TimeOfDay(hour: 23, minute: 59);
+        ..intervalWindowStart = const TimeOfDay(hour: 0, minute: 0)
+        ..intervalWindowEnd = const TimeOfDay(hour: 23, minute: 59);
 
       expect(rule.intervalWindowStartMinutes, equals(0));
       expect(rule.intervalWindowEndMinutes, equals(1439));
-      expect(rule.intervalWindowStart, equals(TimeOfDay(hour: 0, minute: 0)));
-      expect(rule.intervalWindowEnd, equals(TimeOfDay(hour: 23, minute: 59)));
+      expect(rule.intervalWindowStart, equals(const TimeOfDay(hour: 0, minute: 0)));
+      expect(rule.intervalWindowEnd, equals(const TimeOfDay(hour: 23, minute: 59)));
     });
   });
 
@@ -378,7 +378,7 @@ void main() {
       expect(preserved.fixedTimesMinutes, equals([570]));
 
       final updated = rule.copyWith(
-        fixedTimes: Optional([
+        fixedTimes: const Optional([
           TimeOfDay(hour: 8, minute: 0),
           TimeOfDay(hour: 20, minute: 15),
         ]),
@@ -401,7 +401,7 @@ void main() {
       final copied = rule.copyWith(
         intervalUnit: const Optional<IntervalUnit?>(IntervalUnit.minute),
         intervalEvery: const Optional<int?>(30),
-        intervalWindowStart: Optional(TimeOfDay(hour: 9, minute: 0)),
+        intervalWindowStart: const Optional(TimeOfDay(hour: 9, minute: 0)),
         intervalWindowEnd: const Optional<TimeOfDay?>(null),
       );
 
@@ -416,8 +416,8 @@ void main() {
 
       final copied = rule.copyWith(
         randomCount: const Optional<int?>(3),
-        randomWindowStart: Optional(TimeOfDay(hour: 7, minute: 30)),
-        randomWindowEnd: Optional(TimeOfDay(hour: 22, minute: 0)),
+        randomWindowStart: const Optional(TimeOfDay(hour: 7, minute: 30)),
+        randomWindowEnd: const Optional(TimeOfDay(hour: 22, minute: 0)),
       );
 
       expect(copied.randomCount, equals(3));
@@ -479,11 +479,11 @@ void main() {
         bypassDnd: false,
         repetitionType: RepetitionType.oneTime,
         recurrenceType: RecurrenceType.specific,
-        fixedTimesMinutes: [570],
+        fixedTimesMinutes: const [570],
         scheduleUnit: ScheduleUnit.weekly,
         dailyOption: DailyOption.weekdays,
         scheduleEvery: 2,
-        selectedDaysOfWeek: [1, 2],
+        selectedDaysOfWeek: const [1, 2],
         selectedMonthDays: [
           MonthDaysRepetition(selectedMonth: 9, selectedDaysOfMonth: [13]),
         ],

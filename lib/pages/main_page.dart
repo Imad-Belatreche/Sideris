@@ -18,18 +18,36 @@ class MainPage extends StatefulWidget {
   State<MainPage> createState() => _MainPageState();
 }
 
-class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
+class _MainPageState extends State<MainPage>
+    with WidgetsBindingObserver, SingleTickerProviderStateMixin {
+  static const List<Widget> _pages = [
+    HomePage(key: ValueKey("home")),
+    SettingsPage(key: ValueKey("settings")),
+  ];
   int _selectedIndex = 0;
+
+  late final AnimationController _tabAnimController;
+  late final Animation<double> _fadeAnimation;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _tabAnimController = AnimationController(
+      vsync: this,
+      duration: 250.ms,
+      value: 1.0,
+    );
+    _fadeAnimation = CurvedAnimation(
+      parent: _tabAnimController,
+      curve: Curves.easeOut,
+    );
     loadData();
   }
 
   @override
   void dispose() {
+    _tabAnimController.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -43,16 +61,16 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
     }
   }
 
-  Future<void> loadData() async {
-    await context.read<NotificationCubit>().loadNotifications();
+  void _onTabOpened(int index) {
+    if (index == _selectedIndex) return;
+    setState(() {
+      _selectedIndex = index;
+    });
+    _tabAnimController.forward(from: 0.0);
   }
 
-  Widget _buildPage() {
-    if (_selectedIndex == 0) {
-      return HomePage(key: ValueKey("home"));
-    } else {
-      return SettingsPage(key: ValueKey("settings"));
-    }
+  Future<void> loadData() async {
+    await context.read<NotificationCubit>().loadNotifications();
   }
 
   @override
@@ -60,7 +78,12 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
     return Scaffold(
       extendBody: true,
       resizeToAvoidBottomInset: false,
-      body: context.appTheme.buildBackground(_buildPage()),
+      body: context.appTheme.buildBackground(
+        FadeTransition(
+          opacity: _fadeAnimation,
+          child: IndexedStack(index: _selectedIndex, children: _pages),
+        ),
+      ),
 
       floatingActionButton: (_selectedIndex == 0)
           ? FloatingActionButton(
@@ -84,7 +107,7 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
                                 child: SlideTransition(
                                   position:
                                       Tween(
-                                        begin: Offset(0, 0.2),
+                                        begin: const Offset(0, 0.2),
                                         end: Offset.zero,
                                       ).animate(
                                         CurvedAnimation(
@@ -116,7 +139,7 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
                     );
                   },
 
-                  child: Icon(Icons.add),
+                  child: const Icon(Icons.add),
                 )
                 .animate()
                 .fade(duration: 400.ms)
@@ -132,19 +155,15 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
           backgroundColor: Colors.transparent,
           elevation: 0,
           currentIndex: _selectedIndex,
-          onTap: (index) {
-            setState(() {
-              _selectedIndex = index;
-            });
-          },
+          onTap: _onTabOpened,
           items: [
             BottomNavigationBarItem(
-              icon: Icon(Icons.home_outlined),
+              icon: const Icon(Icons.home_outlined),
               label: context.l10n.navHome,
             ),
 
             BottomNavigationBarItem(
-              icon: Icon(Icons.settings_outlined),
+              icon: const Icon(Icons.settings_outlined),
               label: context.l10n.navSettings,
             ),
           ],

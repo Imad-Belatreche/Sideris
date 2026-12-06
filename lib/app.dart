@@ -72,11 +72,11 @@ class MyApp extends StatelessWidget {
                 child: MaterialApp(
                   title: lookupAppLocalizations(localState.locale).appName,
                   theme: appTheme.data,
-                  localizationsDelegates: [
+                  localizationsDelegates: const [
                     AppLocalizations.delegate,
                     ...GlobalMaterialLocalizations.delegates,
                   ],
-                  supportedLocales: [Locale("en"), Locale("fr"), Locale("ar")],
+                  supportedLocales: const [Locale("en"), Locale("fr"), Locale("ar")],
                   locale: localState.locale,
                   home: MainPage(notificationService: notificationService),
                 ),

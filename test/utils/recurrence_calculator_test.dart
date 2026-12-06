@@ -300,7 +300,7 @@ void main() {
   group("computeNextTrigger specific daily", () {
     test("daily without filter returns future trigger", () {
       final rule = makeRule(
-        fixedTimesMinutes: [toMinutes(TimeOfDay(hour: 23, minute: 59))],
+        fixedTimesMinutes: [toMinutes(const TimeOfDay(hour: 23, minute: 59))],
       );
       final res = RecurrenceCalculator.computeNextTrigger(rule)!;
       expect(res.error, isNull);
@@ -319,7 +319,7 @@ void main() {
 
     test("lastTriggeredAt advances the search", () {
       final rule = makeRule(
-        fixedTimesMinutes: [toMinutes(TimeOfDay(hour: 9, minute: 0))],
+        fixedTimesMinutes: [toMinutes(const TimeOfDay(hour: 9, minute: 0))],
         lastTriggeredAt: DateTime.now(),
       );
       final res = RecurrenceCalculator.computeNextTrigger(rule)!;
@@ -678,7 +678,7 @@ void main() {
 
     test("exhausted totalOccurrences returns not-active", () {
       final rule = makeRule(
-        fixedTimesMinutes: [toMinutes(TimeOfDay(hour: 23, minute: 59))],
+        fixedTimesMinutes: [toMinutes(const TimeOfDay(hour: 23, minute: 59))],
         totalOccurrences: 0,
       );
       final res = RecurrenceCalculator.computeNextTrigger(rule)!;

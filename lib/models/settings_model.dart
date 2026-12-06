@@ -71,7 +71,7 @@ class SettingsModel extends Equatable {
   });
 
   factory SettingsModel.initial() {
-    return SettingsModel(
+    return const SettingsModel(
       theme: ApplicationTheme.nightBlue,
       uiLanguage: UiLanguage.english,
       defaultTitle: "Remind me",

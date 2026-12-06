@@ -244,7 +244,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
 
-                      SliverToBoxAdapter(child: SizedBox(height: 25)),
+                      const SliverToBoxAdapter(child: SizedBox(height: 25)),
                     ],
                   ),
                 );
@@ -253,7 +253,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-    ).animate().fade(duration: 400.ms);
+    );
   }
 
   Widget _buildCalanderView(
@@ -266,7 +266,7 @@ class _HomePageState extends State<HomePage> {
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
-          key: ValueKey("Yes Calandar"),
+          key: const ValueKey("Yes Calandar"),
           height: 510,
           child: PageView.builder(
             scrollDirection: Axis.horizontal,
@@ -296,7 +296,7 @@ class _HomePageState extends State<HomePage> {
             },
           ),
         ),
-        SizedBox(height: 16),
+        const SizedBox(height: 16),
         Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Column(

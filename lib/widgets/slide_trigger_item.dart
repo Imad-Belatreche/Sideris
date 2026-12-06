@@ -30,13 +30,15 @@ class _SlideTriggerItemState extends State<SlideTriggerItem> {
       children: [
         Transform.translate(
           offset: Offset(_iconDragOffset, 10),
-          child: Container(
-            color: Colors.transparent,
+          child: Align(
             alignment: Alignment.centerRight,
-            child: Icon(
-              Icons.delete_forever,
-              color: context.appColors.danger,
-              size: 30,
+            child: DecoratedBox(
+              decoration: const BoxDecoration(color: Colors.transparent),
+              child: Icon(
+                Icons.delete_forever,
+                color: context.appColors.danger,
+                size: 30,
+              ),
             ),
           ),
         ),

@@ -24,19 +24,21 @@ class DndSwitch extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisSize: MainAxisSize.max,
         children: [
-          Container(
+          SizedBox(
             width: 40,
             height: 40,
-            decoration: BoxDecoration(
-              color: context.appColors.surfaceOverlay,
-              borderRadius: BorderRadius.circular(8.0),
-            ),
-            child: Icon(
-              Icons.do_not_disturb_on_rounded,
-              color: context.appTheme.data.colorScheme.primary,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: context.appColors.surfaceOverlay,
+                borderRadius: BorderRadius.circular(8.0),
+              ),
+              child: Icon(
+                Icons.do_not_disturb_on_rounded,
+                color: context.appTheme.data.colorScheme.primary,
+              ),
             ),
           ),
-          SizedBox(width: 10),
+          const SizedBox(width: 10),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -50,7 +52,7 @@ class DndSwitch extends StatelessWidget {
               ),
             ],
           ),
-          Spacer(),
+          const Spacer(),
           Switch(value: value, onChanged: onChanged),
         ],
       ),

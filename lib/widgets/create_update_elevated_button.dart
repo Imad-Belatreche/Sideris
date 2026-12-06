@@ -18,7 +18,7 @@ class CreateUpdateElevatedButton extends StatelessWidget {
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         backgroundColor: context.appColors.primaryAction,
-        padding: EdgeInsets.all(15),
+        padding: const EdgeInsets.all(15),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(20),
           side: BorderSide(color: context.appColors.borderSubtle),

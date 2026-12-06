@@ -58,7 +58,9 @@ class _NightSkyBackgroundState extends State<NightSkyBackground>
   final List<Star> _stars = [];
   final Random _random = Random();
 
-  double _scrollOffset = 0.0;
+  final ValueNotifier<double> _scrollOffset = ValueNotifier(0.0);
+
+  late final Listenable _repaintListenable;
 
   @override
   void initState() {
@@ -76,40 +78,46 @@ class _NightSkyBackgroundState extends State<NightSkyBackground>
 
     _animationController =
         AnimationController(vsync: this, duration: const Duration(seconds: 2))
-          ..addListener(() {
-            setState(() {
-              if (_shootingStars.length < 5 && _random.nextDouble() < 0.02) {
-                _shootingStars.add(
-                  ShootingStar(
-                    startX: _random.nextDouble(),
-                    startY: -0.12,
-                    length: 100 + _random.nextDouble() * 100,
-                    angle: pi / 2 - _random.nextDouble() * 0.35,
-                    speedMultiplier: 0.8 + _random.nextDouble() * 0.5,
-                    delay: _random.nextDouble() * 0.35,
-                  ),
-                );
-              }
-
-              _shootingStars.removeWhere((star) {
-                star.progress += 0.01 * star.speedMultiplier;
-                return star.progress >= 1.0;
-              });
-            });
-          })
+          ..addListener(_updateShootingStars)
           ..repeat();
+
+    _repaintListenable = Listenable.merge([
+      _animationController,
+      _scrollOffset,
+    ]);
   }
 
   @override
   void dispose() {
     _animationController.dispose();
+    _scrollOffset.dispose();
     super.dispose();
+  }
+
+  void _updateShootingStars() {
+    if (_shootingStars.length < 5 && _random.nextDouble() < 0.02) {
+      _shootingStars.add(
+        ShootingStar(
+          startX: _random.nextDouble(),
+          startY: -0.12,
+          length: 100 + _random.nextDouble() * 100,
+          angle: pi / 2 - _random.nextDouble() * 0.35,
+          speedMultiplier: 0.8 + _random.nextDouble() * 0.5,
+          delay: _random.nextDouble() * 0.35,
+        ),
+      );
+    }
+
+    _shootingStars.removeWhere((star) {
+      star.progress += 0.01 * star.speedMultiplier;
+      return star.progress >= 1.0;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
-    return Container(
+    return DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: AlignmentGeometry.topCenter,
@@ -125,32 +133,17 @@ class _NightSkyBackgroundState extends State<NightSkyBackground>
         onNotification: (notification) {
           if (notification is ScrollUpdateNotification &&
               notification.metrics.axis == Axis.vertical) {
-            setState(() {
-              _scrollOffset = notification.metrics.pixels;
-            });
+            _scrollOffset.value = notification.metrics.pixels;
           }
           return false;
         },
         child: Stack(
           children: [
-            ShaderMask(
-              shaderCallback: (bounds) {
-                return LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.transparent,
-                    Colors.white,
-                    Colors.white,
-                    Colors.transparent,
-                  ],
-                  stops: [0.0, 0.1, 0.90, 1.0],
-                ).createShader(bounds);
-              },
-              blendMode: BlendMode.dstIn,
+            RepaintBoundary(
               child: CustomPaint(
                 size: Size.infinite,
                 painter: StarPainter(
+                  repaint: _repaintListenable,
                   stars: _stars,
                   scrollOffset: _scrollOffset,
                   shootingStars: _shootingStars,
@@ -169,7 +162,7 @@ class _NightSkyBackgroundState extends State<NightSkyBackground>
 class StarPainter extends CustomPainter {
   final List<Star> stars;
   final Color color;
-  final double scrollOffset;
+  final ValueNotifier<double> scrollOffset;
   final List<ShootingStar> shootingStars;
 
   StarPainter({
@@ -177,14 +170,24 @@ class StarPainter extends CustomPainter {
     required this.scrollOffset,
     required this.shootingStars,
     required this.color,
-  });
+    required Listenable repaint,
+  }) : super(repaint: repaint);
+
+  double edgeFade(double y, double height) {
+    if (height <= 0) return 1.0;
+
+    final normY = y / height;
+    if (normY < 0.1) return (normY / 0.1).clamp(0.0, 1.0);
+    if (normY > 0.9) return ((1.0 - normY) / 0.1).clamp(0.0, 1.0);
+    return 1.0;
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()..color = color;
 
     for (var star in stars) {
-      final double rawY = star.y * size.height - (scrollOffset * 0.2);
+      final double rawY = star.y * size.height - (scrollOffset.value * 0.2);
       double starY = rawY % size.height;
       if (starY < 0) {
         starY += size.height;
@@ -192,7 +195,9 @@ class StarPainter extends CustomPainter {
 
       final double pixelX = star.x * size.width;
 
-      paint.color = color.withValues(alpha: star.opacity);
+      paint.color = color.withValues(
+        alpha: star.opacity * edgeFade(starY, size.height),
+      );
       canvas.drawCircle(Offset(pixelX, starY), star.size, paint);
     }
 
@@ -225,7 +230,9 @@ class StarPainter extends CustomPainter {
         ..shader = LinearGradient(
           colors: [
             Colors.transparent,
-            color.withValues(alpha: 1.0 - s.progress),
+            color.withValues(
+              alpha: (1.0 - s.progress) * edgeFade(headY, size.height),
+            ),
           ],
         ).createShader(Rect.fromPoints(head, tail))
         ..strokeWidth = 2.0

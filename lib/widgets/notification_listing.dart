@@ -267,19 +267,21 @@ class _AccentDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: 11,
       height: 11,
-      decoration: BoxDecoration(
-        color: color,
-        shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.75),
-            blurRadius: 10,
-            spreadRadius: 2,
-          ),
-        ],
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: color,
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: color.withValues(alpha: 0.75),
+              blurRadius: 10,
+              spreadRadius: 2,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -298,29 +300,31 @@ class _StatusBadge extends StatelessWidget {
     final label = isNotificationActive
         ? l10n.listingStatusActive
         : l10n.listingStatusPaused;
-    return Container(
+    return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-      decoration: BoxDecoration(
-        color:
-            (isNotificationActive
-                    ? context.appColors.selectionBorder
-                    : context.appColors.borderTint)
-                .withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(7),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            icon,
-            size: 13,
-            color: isNotificationActive
-                ? context.appColors.info
-                : context.appColors.textMuted,
-          ),
-          const SizedBox(width: 4),
-          Text(label, style: context.appTheme.data.textTheme.labelSmall),
-        ],
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color:
+              (isNotificationActive
+                      ? context.appColors.selectionBorder
+                      : context.appColors.borderTint)
+                  .withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(7),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              size: 13,
+              color: isNotificationActive
+                  ? context.appColors.info
+                  : context.appColors.textMuted,
+            ),
+            const SizedBox(width: 4),
+            Text(label, style: context.appTheme.data.textTheme.labelSmall),
+          ],
+        ),
       ),
     );
   }
@@ -339,7 +343,7 @@ class _InfoPill extends StatelessWidget {
         side: BorderSide(color: context.appColors.borderSubtle),
       ),
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      labelPadding: EdgeInsets.all(0),
+      labelPadding: const EdgeInsets.all(0),
       backgroundColor: context.appColors.surfaceFaint,
       label: Row(
         mainAxisSize: MainAxisSize.min,

@@ -66,8 +66,8 @@ class NotificationTextfield extends StatelessWidget {
     return isExpanded
         ? SizedBox(width: double.infinity, child: textField)
         : IntrinsicWidth(
-            child: Container(
-              constraints: BoxConstraints(maxWidth: 150),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 150),
               child: textField,
             ),
           );

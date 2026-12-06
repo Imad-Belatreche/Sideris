@@ -6,7 +6,7 @@ class SettingsRepository {
 
   SettingsRepository({SharedPreferencesAsync? prefs})
     : prefs =
-          prefs ?? SharedPreferencesAsync(options: SharedPreferencesOptions());
+          prefs ?? SharedPreferencesAsync(options: const SharedPreferencesOptions());
 
   Future saveSettings(Map settings) async {
     final List<Future> futures = [];

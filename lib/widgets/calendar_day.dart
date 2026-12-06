@@ -32,13 +32,15 @@ class CalendarDay extends StatelessWidget {
   });
 
   Widget _dot(Color color) {
-    return Container(
+    return SizedBox(
       width: 6,
       height: 6,
-      decoration: BoxDecoration(
-        color: color,
-        shape: BoxShape.circle,
-        boxShadow: [BoxShadow(color: color, blurRadius: 7, spreadRadius: 2)],
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: color,
+          shape: BoxShape.circle,
+          boxShadow: [BoxShadow(color: color, blurRadius: 7, spreadRadius: 2)],
+        ),
       ),
     );
   }
@@ -119,7 +121,7 @@ class CalendarDay extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
         child: Container(
           alignment: Alignment.center,
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: context.appColors.borderSoft, width: 2),
@@ -139,8 +141,8 @@ class CalendarDay extends StatelessWidget {
                   children: [
                     IconButton(
                       style: IconButton.styleFrom(
-                        padding: EdgeInsets.all(0),
-                        minimumSize: Size(35, 35),
+                        padding: const EdgeInsets.all(0),
+                        minimumSize: const Size(35, 35),
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
                       onPressed: onLeftPressed,
@@ -159,8 +161,8 @@ class CalendarDay extends StatelessWidget {
                     IconButton(
                       onPressed: onRightPressed,
                       style: IconButton.styleFrom(
-                        padding: EdgeInsets.all(0),
-                        minimumSize: Size(35, 35),
+                        padding: const EdgeInsets.all(0),
+                        minimumSize: const Size(35, 35),
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
                       icon: Icon(
@@ -174,7 +176,7 @@ class CalendarDay extends StatelessWidget {
                 ),
               ),
               GridView.count(
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 mainAxisExtent: 50,
                 crossAxisCount: 7,
                 shrinkWrap: true,
@@ -223,7 +225,7 @@ class CalendarDay extends StatelessWidget {
                     ),
                 ],
               ),
-              Spacer(),
+              const Spacer(),
             ],
           ),
         ),

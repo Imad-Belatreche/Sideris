@@ -110,8 +110,8 @@ class SchedulesRepository {
             .map(
               (schedule) => schedule.copyWith(
                 consumedAt: Optional(at),
-                status: Optional(ScheduleStatus.consumed),
-                cancelledAt: Optional(null),
+                status: const Optional(ScheduleStatus.consumed),
+                cancelledAt: const Optional(null),
               ),
             )
             .toList(),
@@ -132,8 +132,8 @@ class SchedulesRepository {
         existingSchedules
             .map(
               (schedule) => schedule.copyWith(
-                status: Optional(ScheduleStatus.cancelled),
-                consumedAt: Optional(null),
+                status: const Optional(ScheduleStatus.cancelled),
+                consumedAt: const Optional(null),
                 cancelledAt: Optional(at),
               ),
             )
